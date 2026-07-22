@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Whole Universe ✨ | I Miss You So Much ❤️</title>
+  <link href="images/love.fevicon.png" rel="icon"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0d0d11;
+      color: #fff;
+      min-height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    .bg-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart-float {
+      position: absolute;
+      color: rgba(236, 72, 153, 0.45);
+      animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 0.7; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes dash {
+      from { stroke-dashoffset: 200; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Screen Card Container */
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      max-width: 380px;
+      width: 90%;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .screen.active {
+      display: flex !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .svg-anim {
+      width: 130px;
+      height: 130px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 5px 0;
+      color: #fff;
+    }
+
+    p.subtitle {
+      color: #fbcfe8;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      background: linear-gradient(90deg, #ec4899, #e11d48);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.6);
+    }
+
+    .counter-num {
+      font-size: 50px;
+      font-weight: 900;
+      color: #f472b6;
+      margin: 10px 0;
+      min-height: 65px;
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.6);
+    }
+
+    .text-box {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px;
+      border-radius: 16px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #fce7f3;
+      margin-bottom: 20px;
+    }
+
+    /* Polaroid Card for Memories */
+    .polaroid-card {
+      background: #fff;
+      padding: 12px 12px 18px 12px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      margin-bottom: 15px;
+      transform: rotate(-2deg);
+      transition: transform 0.3s;
+    }
+
+    .polaroid-img {
+      width: 220px;
+      height: 180px;
+      background: linear-gradient(135deg, #fbcfe8, #f472b6);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .polaroid-caption {
+      color: #333;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .arrow-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .arrow-btn:hover {
+      background: rgba(236, 72, 153, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background Hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- SCREEN 0: LOADER (Clickable to bypass if stuck) -->
+  <div class="screen active" id="screen0" onclick="nextScreen(1)" style="cursor: pointer;">
+    <div style="font-size: 60px; animation: pulse 1.2s infinite;">💖</div>
+    <svg width="200" height="60" viewBox="0 0 200 60" style="margin: 20px 0;">
+      <path
+        d="M 0 30 L 60 30 L 70 10 L 80 50 L 90 20 L 100 40 L 110 30 L 200 30"
+        fill="none"
+        stroke="#ec4899"
+        stroke-width="3"
+        stroke-dasharray="200"
+        style="animation: dash 2s ease-in-out infinite;"
+      />
+    </svg>
+    <p style="color: #fbcfe8; font-size: 13px; letter-spacing: 1px;">My heart beats for you...</p>
+    <p style="color: #888; font-size: 11px; margin-top: 10px;">(Tap to continue)</p>
+  </div>
+
+  <!-- SCREEN 1: WELCOME -->
+  <div class="screen" id="screen1">
+    <svg class="svg-anim" viewBox="0 0 100 100" style="animation: pulse 2s infinite;">
+      <circle cx="22" cy="25" r="12" fill="#d97706" />
+      <circle cx="78" cy="25" r="12" fill="#d97706" />
+      <circle cx="22" cy="25" r="6" fill="#fef3c7" />
+      <circle cx="78" cy="25" r="6" fill="#fef3c7" />
+      <circle cx="50" cy="50" r="32" fill="#f59e0b" />
+      <circle cx="50" cy="58" r="14" fill="#fef3c7" />
+      <circle cx="38" cy="45" r="4" fill="#000" />
+      <circle cx="62" cy="45" r="4" fill="#000" />
+      <ellipse cx="50" cy="54" rx="5" ry="3.5" fill="#000" />
+      <g style="transform-origin: 78px 60px; animation: wave 1.2s infinite ease-in-out;">
+        <ellipse cx="80" cy="60" rx="8" ry="14" fill="#d97706" transform="rotate(-30 80 60)" />
+      </g>
+      <text x="32" y="90" font-size="22">💖</text>
+    </svg>
+    <h1>Hey Beautiful 💕</h1>
+    <p class="subtitle">Do you even know how much I miss you?</p>
+    <button class="btn" onclick="nextScreen(2)">Open My Heart ✨</button>
+  </div>
+
+  <!-- SCREEN 2: COUNTER -->
+  <div class="screen" id="screen2">
+    <svg class="svg-anim" viewBox="0 0 100 100">
+      <circle cx="22" cy="25" r="12" fill="#d97706" />
+      <circle cx="78" cy="25" r="12" fill="#d97706" />
+      <circle cx="50" cy="50" r="32" fill="#f59e0b" />
+      <circle cx="50" cy="58" r="14" fill="#fef3c7" />
+      <ellipse cx="38" cy="46" rx="4" ry="2" fill="#000" />
+      <ellipse cx="62" cy="46" rx="4" ry="2" fill="#000" />
+      <circle cx="40" cy="53" r="2.5" fill="#38bdf8" />
+      <ellipse cx="50" cy="57" rx="4" ry="2" fill="#000" />
+    </svg>
+    <h2 style="color: #fbcfe8; font-size: 22px;">I miss you...</h2>
+    <div class="counter-num" id="counter">0</div>
+    <p style="color: #d1d5db; font-size: 14px; margin-bottom: 20px;" id="counterLabel">times every moment</p>
+    <button class="btn" id="counterBtn" style="display: none;" onclick="nextScreen(3)">Hear my heart 💓</button>
+  </div>
+
+  <!-- SCREEN 3: LETTER -->
+  <div class="screen" id="screen3">
+    <div style="font-size: 55px; margin-bottom: 10px; animation: pulse 1.5s infinite;">💌</div>
+    <div class="text-box">
+      <p style="margin-bottom: 10px;">My darling,</p>
+      <p style="margin-bottom: 10px;">Every star in this endless sky whispers your name to me. The moon feels lonely without your radiant smile to compete with its glow.</p>
+      <p style="margin-bottom: 10px;">Distance is just a number when you mean everything to my heart. You are my sunshine in the darkest nights.</p>
+      <p>I love you more than all the stars combined ✨</p>
+    </div>
+    <button class="btn" onclick="nextScreen(4)">Our Memories 📸</button>
+  </div>
+
+  <!-- SCREEN 4: GALLERY -->
+  <div class="screen" id="screen4">
+    <div style="font-size: 28px; margin-bottom: 10px;">🐻❤️🐼</div>
+    <p style="color: #fbcfe8; margin-bottom: 15px; font-size: 14px;">These memories... make me miss you even more ❤️</p>
+    
+    <div class="polaroid-card">
+      <div class="polaroid-img" id="polaroidIcon">👩‍❤️‍👨</div>
+      <div class="polaroid-caption" id="polaroidText">Best Moments Together</div>
+    </div>
+    
+    <div class="controls">
+      <button class="arrow-btn" onclick="prevImage()">←</button>
+      <span style="color: #f472b6; font-size: 14px;" id="galleryCounter">1 / 4</span>
+      <button class="arrow-btn" onclick="nextImage()">→</button>
+    </div>
+    <button class="btn" onclick="nextScreen(5)">Forever Yours 💌</button>
+  </div>
+
+  <!-- SCREEN 5: FINAL -->
+  <div class="screen" id="screen5">
+    <div style="font-size: 60px; margin-bottom: 10px; animation: pulse 1.2s infinite;">👩‍❤️‍👨</div>
+    <h1 style="color: #f472b6; font-size: 28px; margin-bottom: 10px;">Forever Yours</h1>
+    <div class="text-box">
+      Even miles apart, you're all I think about. Every second without you feels incomplete. I miss your smile, your laugh, your voice — everything.
+      <br /><br />
+      <strong style="color: #f472b6;">I miss you more than words can ever say 💕</strong>
+    </div>
+  </div>
+
+  <script>
+    // Create floating hearts
+    const bgHearts = document.getElementById('bgHearts');
+    const heartPositions = [10, 25, 45, 60, 75, 90];
+    
+    heartPositions.forEach((left, idx) => {
+      const heart = document.createElement('span');
+      heart.className = 'heart-float';
+      heart.innerText = '❤️';
+      heart.style.left = left + '%';
+      heart.style.animationDelay = (idx * 1.2) + 's';
+      heart.style.fontSize = ((idx % 3) * 6 + 14) + 'px';
+      bgHearts.appendChild(heart);
+    });
+
+    // Screen Switcher
+    function nextScreen(screenNum) {
+      document.querySelectorAll('.screen').forEach(s => {
+        s.classList.remove('active');
+        s.style.display = 'none';
+      });
+      const targetScreen = document.getElementById('screen' + screenNum);
+      if (targetScreen) {
+        targetScreen.classList.add('active');
+        targetScreen.style.display = 'flex';
+      }
+
+      if (screenNum === 2) {
+        startCounter();
+      }
+    }
+
+    // Auto Advance with direct fallback
+    setTimeout(() => {
+      const screen0 = document.getElementById('screen0');
+      if (screen0 && screen0.classList.contains('active')) {
+        nextScreen(1);
+      }
+    }, 2500);
+
+    // Counter animation
+    function startCounter() {
+      let count = 0;
+      const counterEl = document.getElementById('counter');
+      const counterLabel = document.getElementById('counterLabel');
+      const counterBtn = document.getElementById('counterBtn');
+
+      const interval = setInterval(() => {
+        count += Math.floor(Math.random() * 400) + 150;
+        if (count >= 9999) {
+          counterEl.innerText = '∞';
+          counterLabel.innerText = 'times... and forever more ❤️';
+          counterBtn.style.display = 'inline-block';
+          clearInterval(interval);
+        } else {
+          counterEl.innerText = count.toLocaleString();
+        }
+      }, 50);
+    }
+
+    // Memory Cards
+    const memories = [
+      { icon: "👩‍❤️‍👨", text: "Together Forever ❤️" },
+      { icon: "👩‍❤️‍💋‍👨", text: "Sweetest Smiles ✨" },
+      { icon: "🧸", text: "Cute Hugs & Love 💕" },
+      { icon: "🌟", text: "Unforgettable Memories 💖" }
+    ];
+    let galleryIndex = 0;
+
+    function updateGallery() {
+      document.getElementById('polaroidIcon').innerText = memories[galleryIndex].icon;
+      document.getElementById('polaroidText').innerText = memories[galleryIndex].text;
+      document.getElementById('galleryCounter').innerText = (galleryIndex + 1) + ' / ' + memories.length;
+    }
+
+    function nextImage() {
+      galleryIndex = (galleryIndex + 1) % memories.length;
+      updateGallery();
+    }
+
+    function prevImage() {
+      galleryIndex = (galleryIndex - 1 + memories.length) % memories.length;
+      updateGallery();
+    }
+  </script>
+</body>
+</html>
